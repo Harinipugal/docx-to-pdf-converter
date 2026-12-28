@@ -1,4 +1,4 @@
-FROM node:lts-bullseye
+FROM node:lts-bookworm
 
 # Set working directory
 WORKDIR /app
@@ -23,7 +23,7 @@ RUN apt-get update && \
 COPY package*.json ./
 
 # Install production dependencies
-RUN npm install --production
+RUN npm ci --omit=dev
 
 # Copy the rest of the application
 COPY . .

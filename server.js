@@ -20,9 +20,9 @@ app.use(cors()); // Enable CORS for all routes, allowing frontend to communicate
 // --- Configuration ---
 // IMPORTANT: Cloudinary API credentials will be read from Render's Environment Variables.
 cloudinary.config({
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME || "di66a4dl3", // Your Cloudinary Cloud Name
-    api_key: process.env.CLOUDINARY_API_KEY || "743366992757372", // Your Cloudinary API Key
-    api_secret: process.env.CLOUDINARY_API_SECRET // Read from environment variable
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
 // Define temporary folders for uploads and converted files
@@ -49,6 +49,12 @@ const upload = multer({ storage: storage });
 // This line is primarily for local Windows development. On Linux/Docker, LibreOffice
 // is expected to be in the system's PATH, or a symlink is created by the installation.
 libre.convert.path = 'C:\\Program Files\\LibreOffice\\program\\soffice.exe'; 
+
+// --- Frontend ---
+// Serve only these files; express.static(__dirname) would also expose source and uploads
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get('/script.js', (req, res) => res.sendFile(path.join(__dirname, 'script.js')));
+app.get('/style.css', (req, res) => res.sendFile(path.join(__dirname, 'style.css')));
 
 // --- Health Check Endpoint ---
 // A simple GET endpoint to check if the server is running

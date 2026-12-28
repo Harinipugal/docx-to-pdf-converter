@@ -87,9 +87,11 @@ document.addEventListener('DOMContentLoaded', () => {
         formData.append("file", file);
 
         try {
-            // !!! IMPORTANT: This URL MUST BE REPLACED with your deployed Render backend URL !!!
-            // Example: "https://your-nodejs-backend.onrender.com/convert"
-            const backendUrl = "https://docx-to-pdf-converter-backend-nre5.onrender.com/convert"; 
+            // On localhost, use the server that served this page; elsewhere, use the deployed Render backend
+            const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+            const backendUrl = isLocal
+                ? "/convert"
+                : "https://docx-to-pdf-converter-backend-nre5.onrender.com/convert";
 
             const response = await fetch(backendUrl, {
                 method: "POST",
